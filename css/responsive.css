@@ -121,7 +121,7 @@
     flex-direction: column; 
     width: 100%;
   }
-  .about-action-btns .btn { width: 100%; text-align: center; }
+  .about-action-btns .btn { width: 100%; text-align: center; justify-content: center; }
 
   /* Projects */
   .project-img-wrap { height: 160px; }
