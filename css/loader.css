@@ -1,5 +1,5 @@
 /* ============================================================
-   loader.css — 3D Animated Loader Styles
+   loader.css — Hacking Terminal Loader Styles
    ============================================================ */
 
 /* ── Loader Overlay ── */
@@ -7,7 +7,7 @@
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: var(--dark-0);
+  background: #050510;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -23,7 +23,10 @@
 /* ── Scene Container ── */
 .loader-scene {
   position: relative;
-  text-align: center;
+  text-align: left;
+  width: 100%;
+  max-width: 600px;
+  padding: 0 1rem;
 }
 
 /* ── Floating Particles ── */
@@ -33,136 +36,130 @@
   pointer-events: none;
 }
 
-/* Individual particle — created by JS */
 .loader-particles .p {
   position: absolute;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--neon), transparent);
-  animation: floatParticle linear infinite;
+  font-family: var(--font-mono);
+  color: rgba(34, 197, 94, 0.5); /* green matrix color */
+  font-size: 14px;
+  animation: rainDown linear infinite;
   opacity: 0;
 }
 
-@keyframes floatParticle {
-  0%   { transform: translateY(0) translateX(0); opacity: 0; }
+.loader-particles .p::before {
+  content: '1010110';
+}
+
+@keyframes rainDown {
+  0%   { transform: translateY(0); opacity: 0; }
   10%  { opacity: 1; }
   90%  { opacity: 0.5; }
-  100% { transform: translateY(-400px) translateX(var(--tx, 50px)); opacity: 0; }
+  100% { transform: translateY(400px); opacity: 0; }
 }
 
-/* ── 3D Sphere ── */
-.loader-sphere-wrapper {
+/* ── Terminal Box ── */
+.terminal-box {
+  background: rgba(10, 15, 30, 0.9);
+  border: 1px solid rgba(124, 58, 237, 0.4);
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(124, 58, 237, 0.15), inset 0 0 15px rgba(0,0,0,0.5);
+  overflow: hidden;
   position: relative;
-  width: 140px;
-  height: 140px;
-  margin: 0 auto 2rem;
 }
 
-.loader-sphere {
-  width: 140px;
-  height: 140px;
-  position: relative;
+.terminal-header {
+  background: rgba(15, 23, 42, 0.9);
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   display: flex;
   align-items: center;
-  justify-content: center;
 }
 
-/* Spinning rings */
-.sphere-ring {
-  position: absolute;
+.btns {
+  display: flex;
+  gap: 6px;
+  margin-right: 1rem;
+}
+
+.t-btn {
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
-  border: 2px solid transparent;
-  animation: spinRing linear infinite;
 }
 
-.ring-1 {
-  width: 140px; height: 140px;
-  border-top-color: var(--neon);
-  border-right-color: var(--purple-2);
-  animation-duration: 2s;
-  box-shadow: 0 0 20px var(--neon);
-}
+.t-btn.red { background: #ef4444; }
+.t-btn.yellow { background: #eab308; }
+.t-btn.green { background: #22c55e; }
 
-.ring-2 {
-  width: 100px; height: 100px;
-  border-bottom-color: var(--purple-3);
-  border-left-color: var(--neon);
-  animation-duration: 1.5s;
-  animation-direction: reverse;
-  box-shadow: 0 0 15px var(--purple-3);
-}
-
-.ring-3 {
-  width: 60px; height: 60px;
-  border-top-color: var(--purple-4);
-  border-right-color: transparent;
-  animation-duration: 1s;
-  box-shadow: 0 0 10px var(--purple-4);
-}
-
-@keyframes spinRing { to { transform: rotate(360deg); } }
-
-/* Glowing core */
-.sphere-core {
-  width: 24px; height: 24px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fff, var(--neon), var(--violet-glow));
-  box-shadow: 0 0 30px var(--neon), 0 0 60px var(--neon);
-  animation: pulsateCore 1.5s ease-in-out infinite;
-}
-
-@keyframes pulsateCore {
-  0%, 100% { transform: scale(1); }
-  50%       { transform: scale(1.4); }
-}
-
-/* Outer glow layer */
-.sphere-glow {
-  position: absolute;
-  inset: -20px;
-  border-radius: 50%;
-  background: radial-gradient(circle at center, rgba(168,85,247,0.2), transparent 70%);
-  animation: glowPulse 2s ease-in-out infinite;
-}
-
-@keyframes glowPulse {
-  0%, 100% { opacity: 0.5; }
-  50%       { opacity: 1; }
-}
-
-/* ── Loading Text ── */
-.loader-text-wrapper { margin-top: 1.5rem; }
-
-.loader-text {
+.terminal-title {
   font-family: var(--font-mono);
-  font-size: 1.1rem;
-  color: var(--purple-3);
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  animation: textGlow 1.5s ease-in-out infinite alternate;
+  font-size: 0.85rem;
+  color: var(--gray-light);
+  flex-grow: 1;
+  text-align: center;
+  padding-right: 48px; /* offset for btns */
 }
 
-@keyframes textGlow {
-  from { text-shadow: 0 0 10px var(--neon); }
-  to   { text-shadow: 0 0 30px var(--neon), 0 0 60px var(--violet-glow); }
+/* ── Terminal Body ── */
+.terminal-body {
+  padding: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #38bdf8;
+  text-shadow: 0 0 5px rgba(56, 189, 248, 0.5);
+}
+
+.code-line {
+  margin-bottom: 0.5rem;
+  opacity: 0;
+  animation: typingLine 0.1s forwards;
+}
+
+.code-line.delay-1 { animation-delay: 0.6s; }
+.code-line.delay-2 { animation-delay: 1.2s; }
+.code-line.delay-3 { animation-delay: 1.8s; color: #a78bfa; text-shadow: 0 0 5px rgba(167, 139, 250, 0.5); }
+
+@keyframes typingLine {
+  to { opacity: 1; }
+}
+
+.status { color: #22c55e; }
+.status.success { font-weight: bold; text-shadow: 0 0 10px #22c55e; }
+
+.cursor {
+  display: inline-block;
+  width: 8px;
+  height: 15px;
+  background-color: #a78bfa;
+  animation: blink 1s step-start infinite;
+  vertical-align: middle;
+  margin-left: 2px;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
 }
 
 /* ── Progress Bar ── */
-.loader-bar {
-  width: 200px;
+.terminal-bar {
+  width: 100%;
   height: 3px;
   background: var(--dark-4);
-  border-radius: 2px;
-  margin: 1rem auto 0;
-  overflow: hidden;
+  margin: 0;
 }
 
-.loader-bar-fill {
+.hacking-fill {
   height: 100%;
   width: 0;
-  border-radius: 2px;
-  background: linear-gradient(90deg, var(--purple-1), var(--neon), var(--purple-3));
-  animation: fillBar 2.5s ease forwards;
-  box-shadow: 0 0 10px var(--neon);
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6, #22c55e);
+  animation: fillBar 2.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.8);
 }
 
-@keyframes fillBar { to { width: 100%; } }
+@keyframes fillBar { 
+  0% { width: 0; }
+  30% { width: 25%; }
+  50% { width: 40%; }
+  80% { width: 85%; }
+  100% { width: 100%; }
+}

@@ -25,9 +25,9 @@
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 2rem;
+  padding: 8rem 2rem 4rem; /* Top padding for navbar, bottom for extra space */
   position: relative;
-  height: 100vh;
+  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -171,8 +171,8 @@
 @media (max-width: 1024px) {
   .hero-container {
     flex-direction: column;
-    justify-content: center;
-    gap: 2rem;
+    justify-content: flex-start;
+    gap: 3rem;
   }
   .hero-left-text, .hero-right-text {
     width: 100%;
@@ -181,28 +181,32 @@
   }
   .hero-center {
     position: relative;
-    height: 50vh;
+    height: 40vh;
     order: -1;
     bottom: auto;
+    max-width: 320px;
+    margin: 0 auto;
   }
   .hero-social {
+    position: static;
     flex-direction: row;
-    left: 50%;
-    transform: translateX(-50%);
-    bottom: 5rem;
-  }
-  .hero-social a:hover {
-    transform: translateY(-3px);
+    justify-content: center;
+    width: 100%;
+    transform: none;
+    margin-top: 1rem;
   }
   .hero-action-stack {
-    bottom: 1rem;
-    left: 50%;
-    transform: translateX(-50%);
-    right: auto;
-    width: max-content;
-    flex-direction: row; /* display horizontal on mobile */
+    position: static;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    transform: none;
+    gap: 1.5rem;
+    margin-top: 1rem;
   }
-  .hero-action-stack .btn:hover {
-    transform: translateX(0) translateY(-2px);
+  .hero-action-stack .btn {
+    width: 100%;
+    max-width: 250px;
   }
 }

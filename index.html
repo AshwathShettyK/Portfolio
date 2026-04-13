@@ -56,21 +56,26 @@
 
   <!-- Loader Start -->
   <div id="loader" class="loader" role="status" aria-label="Loading portfolio">
-    <div class="loader-scene">
+    <div class="loader-scene hacking-loader">
       <div class="loader-particles" id="loaderParticles" aria-hidden="true"></div>
-      <div class="loader-sphere-wrapper" aria-hidden="true">
-        <div class="loader-sphere">
-          <div class="sphere-ring ring-1"></div>
-          <div class="sphere-ring ring-2"></div>
-          <div class="sphere-ring ring-3"></div>
-          <div class="sphere-core"></div>
-          <div class="sphere-glow"></div>
+      
+      <div class="terminal-box">
+        <div class="terminal-header">
+          <div class="btns">
+            <span class="t-btn red"></span>
+            <span class="t-btn yellow"></span>
+            <span class="t-btn green"></span>
+          </div>
+          <div class="terminal-title">ashwath@root: ~</div>
         </div>
-      </div>
-      <div class="loader-text-wrapper">
-        <div class="loader-text">Loading Portfolio...</div>
-        <div class="loader-bar" aria-hidden="true">
-          <div class="loader-bar-fill"></div>
+        <div class="terminal-body">
+          <div class="code-line">Initializing boot sequence... <span class="status">[OK]</span></div>
+          <div class="code-line delay-1">Decrypting portfolio assets... <span class="status">[OK]</span></div>
+          <div class="code-line delay-2">Bypassing firewalls... <span class="status success">[ACCESS GRANTED]</span></div>
+          <div class="code-line delay-3">Compiling source code... <span class="cursor">_</span></div>
+        </div>
+        <div class="loader-bar terminal-bar" aria-hidden="true">
+          <div class="loader-bar-fill hacking-fill"></div>
         </div>
       </div>
     </div>
