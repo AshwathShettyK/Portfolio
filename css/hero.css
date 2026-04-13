@@ -5,9 +5,6 @@
 .hero {
   position: relative;
   min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   overflow: hidden;
   background-color: transparent; /* inherited from global */
 }
@@ -186,6 +183,10 @@
     bottom: auto;
     max-width: 320px;
     margin: 0 auto;
+    align-self: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
   .hero-social {
     position: static;
