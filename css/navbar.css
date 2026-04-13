@@ -36,10 +36,12 @@
   font-family: var(--font-mono);
   font-size: 1.3rem;
   font-weight: 600;
+  color: var(--purple-3); /* fallback */
   background: linear-gradient(135deg, var(--purple-3), var(--neon));
   -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
   background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
   letter-spacing: 0.05em;
   cursor: pointer;
   transition: filter 0.3s;
@@ -109,12 +111,12 @@
 .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
 
 /* Mobile dropdown styles — overridden in responsive.css */
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .hamburger { display: flex; }
 
   .nav-links {
-    position: fixed;
-    top: 65px; left: 0; right: 0;
+    position: absolute; /* absolute relative to .navbar which is fixed/containing block */
+    top: 100%; left: 0; right: 0;
     background: rgba(6, 6, 15, 0.97);
     backdrop-filter: blur(20px);
     flex-direction: column;
@@ -138,5 +140,12 @@
     padding: 1rem 2rem;
     font-size: 1rem;
     border-bottom: 1px solid rgba(124,58,237,0.1);
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-logo {
+    font-size: 1.05rem;
+    white-space: nowrap;
   }
 }

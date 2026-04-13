@@ -7,6 +7,7 @@
    1. DESIGN TOKENS (CSS Custom Properties)
    ────────────────────────────────────────────── */
 :root {
+  color-scheme: dark;
   /* Purple palette */
   --purple-1:      #7c3aed;
   --purple-2:      #8b5cf6;
