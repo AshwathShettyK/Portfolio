@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============================================================
+       index.html — Ashwath Shetty K | Portfolio
+       Main single-page application entry point.
+       All sections live here; separate HTML pages (about.html etc.)
+       are standalone deep-link pages for the same content.
+       ============================================================ -->
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <title>Ashwath Shetty K – Python Backend Developer &amp; Software Engineer</title>
+  <meta name="description"
+        content="Portfolio of Ashwath Shetty K — MCA Student, Python Backend Developer,
+                 Java Developer, and Software Engineer from Mangalore, India." />
+  <meta name="keywords"
+        content="Ashwath Shetty K, Python Developer, Java Developer, Backend Developer,
+                 MCA, Mangalore, Software Engineer, REST API, Machine Learning" />
+  <meta name="author" content="Ashwath Shetty K" />
+
+  <!-- Open Graph / Social preview -->
+  <meta property="og:title"       content="Ashwath Shetty K – Portfolio" />
+  <meta property="og:description" content="Python Backend Developer & Software Engineer" />
+  <meta property="og:type"        content="website" />
+  <meta property="og:image"       content="assets/images/profile.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet" />
+
+  <!-- CSS — load in dependency order -->
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/loader.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/about.css" />
+  <link rel="stylesheet" href="css/skills.css" />
+  <link rel="stylesheet" href="css/projects.css" />
+  <link rel="stylesheet" href="css/education.css" />
+  <link rel="stylesheet" href="css/experience.css" />
+  <link rel="stylesheet" href="css/contact.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+
+<body>
+
+  <!-- ============================================================
+       LOADER
+       (content from components/loader.html)
+       ============================================================ -->
+
+  <!-- Loader Start -->
+  <div id="loader" class="loader" role="status" aria-label="Loading portfolio">
+    <div class="loader-scene">
+      <div class="loader-particles" id="loaderParticles" aria-hidden="true"></div>
+      <div class="loader-sphere-wrapper" aria-hidden="true">
+        <div class="loader-sphere">
+          <div class="sphere-ring ring-1"></div>
+          <div class="sphere-ring ring-2"></div>
+          <div class="sphere-ring ring-3"></div>
+          <div class="sphere-core"></div>
+          <div class="sphere-glow"></div>
+        </div>
+      </div>
+      <div class="loader-text-wrapper">
+        <div class="loader-text">Loading Portfolio...</div>
+        <div class="loader-bar" aria-hidden="true">
+          <div class="loader-bar-fill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Loader End -->
+
+  <!-- ============================================================
+       BACKGROUND CANVAS
+       ============================================================ -->
+  <div class="bg-canvas" id="bgCanvas" aria-hidden="true">
+    <canvas id="particleCanvas"></canvas>
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <!-- ============================================================
+       NAVBAR
+       (content from components/navbar.html)
+       ============================================================ -->
+
+  <!-- Navbar Start -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo" aria-label="Ashwath Shetty K – Home">
+        <span class="logo-bracket">&lt;</span>
+        <span class="logo-name">Ashwath Shetty K</span>
+        <span class="logo-bracket">/&gt;</span>
+      </a>
+      <ul class="nav-links" id="navLinks" role="list">
+        <li><a href="#home"       class="nav-link active" id="nav-home">Home</a></li>
+        <li><a href="#about"      class="nav-link" id="nav-about">About</a></li>
+        <li><a href="#skills"     class="nav-link" id="nav-skills">Skills</a></li>
+        <li><a href="#projects"   class="nav-link" id="nav-projects">Projects</a></li>
+        <li><a href="#education"  class="nav-link" id="nav-education">Education</a></li>
+        <li><a href="#experience" class="nav-link" id="nav-experience">Experience</a></li>
+        <li><a href="#contact"    class="nav-link" id="nav-contact">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger"
+              aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <!-- Navbar End -->
+
+  <!-- ============================================================
+       HERO SECTION
+       ============================================================ -->
+
+  <!-- Hero Section Start -->
+  <section class="hero" id="home" aria-labelledby="heroHeading">
+    <div class="hero-container">
+
+      <!-- Left Text -->
+      <div class="hero-left-text reveal-left">
+        <span class="hero-hello">Hello, I'm</span>
+        <h1 class="hero-name" id="heroHeading">Ashwath<br />Shetty K</h1>
+      </div>
+
+      <!-- Center Image -->
+      <div class="hero-center">
+        <img src="assets/images/profile.png" alt="Ashwath Shetty K" class="hero-profile-img" />
+      </div>
+
+      <!-- Right Text -->
+      <div class="hero-right-text reveal-right">
+        <span class="hero-role-label">Specializing as a</span>
+        <h2 class="hero-role" style="font-size: clamp(2rem, 3.5vw, 3.5rem);">
+          <span class="hero-role-purple">Backend</span> /<br />
+          Software /<br />
+          AI &amp; ML
+        </h2>
+      </div>
+
+      <!-- Left Social Icons -->
+      <div class="hero-social reveal-left">
+        <a href="https://linkedin.com/in/ashwathshettyk" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+        <a href="https://github.com/ashwathshettyk" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+        </a>
+        <a href="mailto:ashwath.shettyk@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 010 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>
+        </a>
+      </div>
+
+      <!-- Right Action Buttons -->
+      <div class="hero-action-stack reveal-right">
+        <a href="#projects" class="btn btn-primary" style="background: linear-gradient(135deg, #a78bfa, #8b5cf6); border: none; font-weight: 600; padding: 0.8rem 1.5rem;">
+          <span>View My Projects</span>
+        </a>
+        <a href="https://drive.google.com/file/d/1ezOmg3n3Qx4LfAvedyymogC00paMWUnx/view?usp=drivesdk" class="btn btn-outline" style="padding: 0.8rem 1.5rem;" target="_blank" rel="noopener noreferrer">
+          <span>Resume</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; margin-left: 8px;">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+        </a>
+      </div>
+
+    </div>
+  </section>
+  <!-- Hero Section End -->
+
+  <!-- ============================================================
+       ABOUT SECTION
+       ============================================================ -->
+
+  <!-- About Section Start -->
+  <section class="section about-section" id="about" aria-labelledby="aboutHeading">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-tag">Get to know me</span>
+        <h2 class="section-title" id="aboutHeading">About <span class="gradient-text">Me</span></h2>
+        <div class="section-line" aria-hidden="true"></div>
+      </div>
+
+      <div class="about-grid">
+        <!-- Profile photo column -->
+        <div class="about-image-col reveal-left">
+          <div class="about-img-frame">
+            <img src="assets/images/profile.png" alt="Ashwath Shetty K – professional headshot" />
+            <div class="frame-corner fc-tl" aria-hidden="true"></div>
+            <div class="frame-corner fc-tr" aria-hidden="true"></div>
+            <div class="frame-corner fc-bl" aria-hidden="true"></div>
+            <div class="frame-corner fc-br" aria-hidden="true"></div>
+            <div class="about-img-glow"   aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- Content column -->
+        <div class="about-content-col reveal-right">
+          <h3 class="about-heading">
+            I build <span class="gradient-text">real-world solutions</span> through code
+          </h3>
+          <p class="about-text">
+            I am <strong>Ashwath Shetty K</strong>, an MCA student from
+            <strong>St. Agnes College, Mangalore</strong>, passionate about building
+            real-world software solutions.
+          </p>
+          <p class="about-text">
+            I specialize in <strong>Python backend development, Java application development,
+            REST APIs, and software engineering</strong>. I enjoy creating innovative projects
+            with modern technologies and solving real-world business problems through code.
+          </p>
+          <p class="about-text">
+            I am actively looking for <strong>internship and full-time opportunities</strong>
+            in backend development, software engineering, and testing roles.
+            <!-- Professional Tags -->
+          <div class="about-role-tags reveal-up">
+            <span class="role-tag">AI &amp; ML DEVELOPER</span>
+            <span class="role-tag">DATA ANALYST</span>
+            <span class="role-tag">DATA ENGINEERING</span>
+            <span class="role-tag">DEEP LEARNING</span>
+            <span class="role-tag">BACKEND DEVELOPER</span>
+            <span class="role-tag">TEAM LEADER</span>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="about-action-btns reveal-up" style="--delay: 0.2s">
+            <a href="#projects" class="btn btn-primary" style="background: linear-gradient(135deg, #8b5cf6, #3b82f6); border: none; font-weight: 600;">
+              <span>View My Work</span>
+            </a>
+            <a href="https://drive.google.com/file/d/1ezOmg3n3Qx4LfAvedyymogC00paMWUnx/view?usp=drivesdk" class="btn btn-outline" download style="border-radius: 8px;">
+              <span>Checkout My Resume</span>
+            </a>
+          </div>        </div>
+          </div>
+        </div>
+      </div><!-- .about-grid -->
+
+    </div><!-- .container -->
+  </section>
+  <!-- About Section End -->
+
+  <!-- ============================================================
+       SKILLS SECTION
+       ============================================================ -->
+
+  <!-- Skills Section Start -->
+  <section class="section skills-section" id="skills" aria-labelledby="skillsHeading">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-tag">What I know</span>
+        <h2 class="section-title" id="skillsHeading">My <span class="gradient-text">Skills</span></h2>
+        <div class="section-line" aria-hidden="true"></div>
+      </div>
+      <!-- Skill cards are injected by skills.js -->
+      <div id="skillsContainer"></div>
+    </div>
+  </section>
+  <!-- Skills Section End -->
+
+  <!-- ============================================================
+       PROJECTS SECTION
+       ============================================================ -->
+
+  <!-- Projects Section Start -->
+  <section class="section projects-section" id="projects" aria-labelledby="projectsHeading">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-tag">What I've built</span>
+        <h2 class="section-title" id="projectsHeading">My <span class="gradient-text">Projects</span></h2>
+        <div class="section-line" aria-hidden="true"></div>
+      </div>
+      <!-- Project cards are injected by projects.js -->
+      <div class="projects-grid" id="projectsGrid" role="list" aria-label="Portfolio projects"></div>
+    </div>
+  </section>
+  <!-- Projects Section End -->
+
+  <!-- ============================================================
+       EDUCATION SECTION
+       ============================================================ -->
+
+  <!-- Education Section Start -->
+  <section class="section education-section" id="education" aria-labelledby="educationHeading">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-tag">My academic journey</span>
+        <h2 class="section-title" id="educationHeading">My <span class="gradient-text">Education</span></h2>
+        <div class="section-line" aria-hidden="true"></div>
+      </div>
+
+      <div class="timeline" role="list">
+        <div class="timeline-line" aria-hidden="true"></div>
+
+        <!-- MCA -->
+        <div class="timeline-item reveal-left right-card" role="listitem">
+          <div class="timeline-dot" aria-hidden="true">
+            <div class="dot-inner"></div>
+            <div class="dot-pulse"></div>
+          </div>
+          <div class="timeline-card">
+            <div class="tl-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="32" height="32"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+            </div>
+            <div class="tl-content">
+              <div class="tl-period">2023 – Present</div>
+              <h3 class="tl-title">Master of Computer Applications (MCA)</h3>
+              <p class="tl-institution">St. Agnes College, Mangalore</p>
+              <p class="tl-desc">
+                Specializing in software engineering, backend development, machine learning,
+                and advanced programming concepts.
+              </p>
+              <div class="tl-tags">
+                <span class="tl-tag">Python</span>
+                <span class="tl-tag">Java</span>
+                <span class="tl-tag">ML</span>
+                <span class="tl-tag">DBMS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BCA -->
+        <div class="timeline-item reveal-right left-card" style="margin-top: 6rem;" role="listitem">
+          <div class="timeline-dot" aria-hidden="true">
+            <div class="dot-inner"></div>
+            <div class="dot-pulse"></div>
+          </div>
+          <div class="timeline-card">
+            <div class="tl-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="32" height="32"><path d="M2 22h20M4 22V4c0-1.1.9-2 2-2h12c1.1 0 2 .9 2 2v18M10 22h4v-7h-4M10 6h4v4h-4z"></path></svg>
+            </div>
+            <div class="tl-content">
+              <div class="tl-period">2020 – 2023</div>
+              <h3 class="tl-title">Bachelor of Computer Applications (BCA)</h3>
+              <p class="tl-institution">Mangalore University</p>
+              <p class="tl-desc">
+                Foundation in programming, data structures, algorithms, web technologies,
+                and software development.
+              </p>
+              <div class="tl-tags">
+                <span class="tl-tag">C/C++</span>
+                <span class="tl-tag">Java</span>
+                <span class="tl-tag">Web Dev</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- .timeline -->
+    </div><!-- .container -->
+  </section>
+  <!-- Education Section End -->
+
+  <!-- ============================================================
+       EXPERIENCE SECTION
+       ============================================================ -->
+
+  <!-- Experience Section Start -->
+  <section class="section experience-section" id="experience" aria-labelledby="expHeading">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-tag">My work history</span>
+        <h2 class="section-title" id="expHeading">My <span class="gradient-text">Experience</span></h2>
+        <div class="section-line" aria-hidden="true"></div>
+      </div>
+
+      <div class="exp-card-wrapper reveal-up">
+        <article class="exp-card" aria-label="Prodigy Infotech Internship">
+          <!-- Left: Logo + timeline line -->
+          <div class="exp-left" aria-hidden="true">
+            <div class="exp-logo">PI</div>
+            <div class="exp-period-line"></div>
+          </div>
+
+          <!-- Right: Details -->
+          <div class="exp-right">
+            <div class="exp-header">
+              <div>
+                <h3 class="exp-title">Machine Learning Intern</h3>
+                <p class="exp-company">Prodigy Infotech</p>
+              </div>
+              <span class="exp-badge">Internship</span>
+            </div>
+
+            <p class="exp-period">📅 2024</p>
+            <p class="exp-desc">
+              Worked on practical machine learning and data analysis projects,
+              gaining hands-on experience with industry-standard ML workflows.
+            </p>
+
+            <!-- Key achievements -->
+            <div class="exp-achievements">
+              <div class="exp-ach">
+                <div class="ach-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                </div>
+                <div>
+                  <strong>Linear Regression</strong>
+                  <p>Built predictive models for house price estimation with data preprocessing and visualization.</p>
+                </div>
+              </div>
+              <div class="exp-ach">
+                <div class="ach-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </div>
+                <div>
+                  <strong>K-Means Clustering</strong>
+                  <p>Performed customer segmentation analysis on retail data using unsupervised learning.</p>
+                </div>
+              </div>
+              <div class="exp-ach">
+                <div class="ach-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                </div>
+                <div>
+                  <strong>Data Visualization</strong>
+                  <p>Created insightful charts and visualizations using Matplotlib and Seaborn.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tech stack -->
+            <div class="exp-tech-tags" aria-label="Technologies used">
+              <span class="exp-tech">Python</span>
+              <span class="exp-tech">Scikit-learn</span>
+              <span class="exp-tech">Pandas</span>
+              <span class="exp-tech">NumPy</span>
+              <span class="exp-tech">Matplotlib</span>
+              <span class="exp-tech">Seaborn</span>
+            </div>
+          </div><!-- .exp-right -->
+        </article><!-- .exp-card -->
+      </div><!-- .exp-card-wrapper -->
+
+    </div><!-- .container -->
+  </section>
+  <!-- Experience Section End -->
+
+  <!-- ============================================================
+       CONTACT SECTION
+       ============================================================ -->
+
+  <!-- Contact Section Start -->
+  <section class="section contact-section" id="contact" aria-labelledby="contactHeading">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-tag">Let's connect</span>
+        <h2 class="section-title" id="contactHeading">Get In <span class="gradient-text">Touch</span></h2>
+        <div class="section-line" aria-hidden="true"></div>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Contact info -->
+        <div class="contact-info reveal-left">
+          <h3 class="contact-heading">
+            Let's build something <span class="gradient-text">amazing</span> together
+          </h3>
+          <p class="contact-desc">
+            I'm currently open to internship and full-time opportunities. Whether you have
+            a project idea or just want to say hi, my inbox is always open!
+          </p>
+
+          <address class="contact-items">
+            <div class="contact-item">
+              <div class="contact-item-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="20"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 010 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>
+              </div>
+              <div>
+                <div class="ci-label">Email</div>
+                <div class="ci-value" style="display: flex; align-items: center; gap: 8px;">
+                  <span id="contactEmailTxtHome">ashwathshettyk84@gmail.com</span>
+                  <button id="copyEmailBtnHome" class="copy-btn" aria-label="Copy Email" style="background: none; border: none; cursor: pointer; color: var(--purple-2);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              </div>
+              <div>
+                <div class="ci-label">Phone</div>
+                <div class="ci-value">+91 9744336398</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              </div>
+              <div>
+                <div class="ci-label">Location</div>
+                <div class="ci-value">Mangalore, Karnataka, India</div>
+              </div>
+            </div>
+          </address>
+
+          <div class="social-connect" style="text-align: center;">
+            <h3 style="font-size: 1.1rem; margin-top: 2.5rem; margin-bottom: 1.5rem; color: #fff; font-weight: 500;">Or connect with me on social media:</h3>
+            
+            <style>
+              .social-icons a { color: #9ca3af; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); display: block; }
+              .social-icons a:hover { color: var(--purple-2); transform: translateY(-3px) scale(1.1); box-shadow: 0 4px 12px rgba(124, 58, 237, 0.15); border-radius: 50%; }
+            </style>
+
+            <div class="social-icons" style="display: flex; gap: 1.5rem; align-items: center; justify-content: center;">
+              <a href="https://github.com/ashwathshettyk" target="_blank" rel="noopener noreferrer" style="color: #9ca3af; transition: color 0.3s; display: block;">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="30" height="30"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+              </a>
+              <a href="https://linkedin.com/in/ashwathshettyk" target="_blank" rel="noopener noreferrer" style="color: #9ca3af; transition: color 0.3s; display: block;">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="30" height="30"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              </a>
+              <a href="https://x.com/_Ashwath_Shetty" target="_blank" rel="noopener noreferrer" style="color: #9ca3af; transition: color 0.3s; display: block;">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="30" height="30"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
+              </a>
+              <a href="https://www.instagram.com/_.ash_._shetty._?igsh=OWV5d3ZxOWVjemM5" target="_blank" rel="noopener noreferrer" style="color: #9ca3af; transition: color 0.3s; display: block;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="30" height="30"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+              </a>
+              <a href="mailto:ashwath.shettyk@gmail.com" style="color: #9ca3af; transition: color 0.3s; display: block;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="30" height="30"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              </a>
+            </div>
+          </div>
+          
+          <script>
+            document.addEventListener('DOMContentLoaded', () => {
+              const btn = document.getElementById('copyEmailBtnHome');
+              if (btn) {
+                btn.addEventListener('click', () => {
+                  const txt = document.getElementById('contactEmailTxtHome').innerText;
+                  navigator.clipboard.writeText(txt).then(() => {
+                    const oldSvg = btn.innerHTML;
+                    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+                    setTimeout(() => { btn.innerHTML = oldSvg; }, 2000);
+                  });
+                });
+              }
+            });
+          </script>
+        </div><!-- .contact-info -->
+
+        <!-- Contact form -->
+        <div class="contact-form-wrapper reveal-right">
+          <form class="contact-form" id="contactForm" novalidate
+                aria-label="Send a message to Ashwath">
+            <div class="form-group">
+              <label for="nameInput">Your Name</label>
+              <input type="text" id="nameInput"
+                     placeholder="Ashwath Shetty K"
+                     autocomplete="name" required />
+              <div class="input-line" aria-hidden="true"></div>
+            </div>
+            <div class="form-group">
+              <label for="emailInput">Your Email</label>
+              <input type="email" id="emailInput"
+                     placeholder="hello@example.com"
+                     autocomplete="email" required />
+              <div class="input-line" aria-hidden="true"></div>
+            </div>
+            <div class="form-group">
+              <label for="messageInput">Your Message</label>
+              <textarea id="messageInput" rows="5"
+                        placeholder="I'd love to discuss an opportunity..."
+                        required></textarea>
+              <div class="input-line" aria-hidden="true"></div>
+            </div>
+            <button type="submit" class="btn btn-primary form-btn">
+              <span>Send Message 🚀</span>
+              <div class="btn-glow" aria-hidden="true"></div>
+            </button>
+          </form>
+        </div><!-- .contact-form-wrapper -->
+
+      </div><!-- .contact-grid -->
+    </div><!-- .container -->
+  </section>
+  <!-- Contact Section End -->
+
+  <!-- ============================================================
+       FOOTER
+       (content from components/footer.html)
+       ============================================================ -->
+
+  <!-- Footer Start -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <span class="logo-bracket">&lt;</span>
+        <span class="logo-name">Ashwath Shetty K</span>
+        <span class="logo-bracket">/&gt;</span>
+      </div>
+      <p class="footer-text">
+        Python Backend Developer &amp; Software Engineer
+      </p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <p class="footer-copy">© 2026 Ashwath Shetty K. All rights reserved.</p>
+    </div>
+  </footer>
+  <!-- Footer End -->
+
+  <!-- ============================================================
+       JAVASCRIPT — ES Module entry point
+       ============================================================ -->
+  <script type="module" src="js/main.js"></script>
+
+</body>
+</html>

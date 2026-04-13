@@ -1,0 +1,168 @@
+/* ============================================================
+   loader.css — 3D Animated Loader Styles
+   ============================================================ */
+
+/* ── Loader Overlay ── */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--dark-0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ── Scene Container ── */
+.loader-scene {
+  position: relative;
+  text-align: center;
+}
+
+/* ── Floating Particles ── */
+.loader-particles {
+  position: absolute;
+  inset: -200px;
+  pointer-events: none;
+}
+
+/* Individual particle — created by JS */
+.loader-particles .p {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--neon), transparent);
+  animation: floatParticle linear infinite;
+  opacity: 0;
+}
+
+@keyframes floatParticle {
+  0%   { transform: translateY(0) translateX(0); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 0.5; }
+  100% { transform: translateY(-400px) translateX(var(--tx, 50px)); opacity: 0; }
+}
+
+/* ── 3D Sphere ── */
+.loader-sphere-wrapper {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  margin: 0 auto 2rem;
+}
+
+.loader-sphere {
+  width: 140px;
+  height: 140px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Spinning rings */
+.sphere-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  animation: spinRing linear infinite;
+}
+
+.ring-1 {
+  width: 140px; height: 140px;
+  border-top-color: var(--neon);
+  border-right-color: var(--purple-2);
+  animation-duration: 2s;
+  box-shadow: 0 0 20px var(--neon);
+}
+
+.ring-2 {
+  width: 100px; height: 100px;
+  border-bottom-color: var(--purple-3);
+  border-left-color: var(--neon);
+  animation-duration: 1.5s;
+  animation-direction: reverse;
+  box-shadow: 0 0 15px var(--purple-3);
+}
+
+.ring-3 {
+  width: 60px; height: 60px;
+  border-top-color: var(--purple-4);
+  border-right-color: transparent;
+  animation-duration: 1s;
+  box-shadow: 0 0 10px var(--purple-4);
+}
+
+@keyframes spinRing { to { transform: rotate(360deg); } }
+
+/* Glowing core */
+.sphere-core {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff, var(--neon), var(--violet-glow));
+  box-shadow: 0 0 30px var(--neon), 0 0 60px var(--neon);
+  animation: pulsateCore 1.5s ease-in-out infinite;
+}
+
+@keyframes pulsateCore {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.4); }
+}
+
+/* Outer glow layer */
+.sphere-glow {
+  position: absolute;
+  inset: -20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, rgba(168,85,247,0.2), transparent 70%);
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.5; }
+  50%       { opacity: 1; }
+}
+
+/* ── Loading Text ── */
+.loader-text-wrapper { margin-top: 1.5rem; }
+
+.loader-text {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  color: var(--purple-3);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  animation: textGlow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes textGlow {
+  from { text-shadow: 0 0 10px var(--neon); }
+  to   { text-shadow: 0 0 30px var(--neon), 0 0 60px var(--violet-glow); }
+}
+
+/* ── Progress Bar ── */
+.loader-bar {
+  width: 200px;
+  height: 3px;
+  background: var(--dark-4);
+  border-radius: 2px;
+  margin: 1rem auto 0;
+  overflow: hidden;
+}
+
+.loader-bar-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--purple-1), var(--neon), var(--purple-3));
+  animation: fillBar 2.5s ease forwards;
+  box-shadow: 0 0 10px var(--neon);
+}
+
+@keyframes fillBar { to { width: 100%; } }

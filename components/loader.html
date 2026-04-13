@@ -1,0 +1,37 @@
+<!-- ============================================================
+     components/loader.html
+     Reusable 3D animated loader component.
+     Include as the FIRST element inside <body> on every page.
+     ============================================================ -->
+
+<!-- Loader Start -->
+<div id="loader" class="loader" role="status" aria-label="Loading portfolio">
+
+  <div class="loader-scene">
+
+    <!-- Floating particles (populated by loader.js) -->
+    <div class="loader-particles" id="loaderParticles" aria-hidden="true"></div>
+
+    <!-- 3D Spinning Sphere -->
+    <div class="loader-sphere-wrapper" aria-hidden="true">
+      <div class="loader-sphere">
+        <div class="sphere-ring ring-1"></div>
+        <div class="sphere-ring ring-2"></div>
+        <div class="sphere-ring ring-3"></div>
+        <div class="sphere-core"></div>
+        <div class="sphere-glow"></div>
+      </div>
+    </div>
+
+    <!-- Text & Progress Bar -->
+    <div class="loader-text-wrapper">
+      <div class="loader-text">Loading Portfolio...</div>
+      <div class="loader-bar" aria-hidden="true">
+        <div class="loader-bar-fill"></div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+<!-- Loader End -->

@@ -1,0 +1,357 @@
+/* ============================================================
+   global.css — Design Tokens, Reset & Shared Utilities
+   Ashwath Shetty K Portfolio
+   ============================================================ */
+
+/* ──────────────────────────────────────────────
+   1. DESIGN TOKENS (CSS Custom Properties)
+   ────────────────────────────────────────────── */
+:root {
+  /* Purple palette */
+  --purple-1:      #7c3aed;
+  --purple-2:      #8b5cf6;
+  --purple-3:      #a78bfa;
+  --purple-4:      #c4b5fd;
+  --purple-5:      #ede9fe;
+  --violet-glow:   #6d28d9;
+  --neon:          #a855f7;
+  --neon-2:        #c084fc;
+
+  /* Dark backgrounds */
+  --dark-0:  #020205;
+  --dark-1:  #06060f;
+  --dark-2:  #0d0d1a;
+  --dark-3:  #12121f;
+  --dark-4:  #1a1a2e;
+  --dark-5:  #16213e;
+
+  /* Glass morphism */
+  --glass-bg:     rgba(13, 13, 26, 0.60);
+  --glass-border: rgba(124, 58, 237, 0.25);
+  --glass-hover:  rgba(124, 58, 237, 0.12);
+
+  /* Typography */
+  --text-primary:   #f8f8ff;
+  --text-secondary: #c4b5fd;
+  --text-muted:     #6b6b8a;
+  --font-main:  'Outfit', sans-serif;
+  --font-mono:  'JetBrains Mono', monospace;
+
+  /* Spacing / Shape */
+  --radius:      16px;
+  --radius-lg:   24px;
+
+  /* Shadows */
+  --shadow-purple: 0 0 40px rgba(124, 58, 237, 0.3);
+  --shadow-card:   0 20px 60px rgba(0, 0, 0, 0.5);
+
+  /* Transitions */
+  --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+}
+
+/* ──────────────────────────────────────────────
+   2. RESET & BASE
+   ────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-main);
+  background: var(--dark-1);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+a    { text-decoration: none; color: inherit; }
+img  { max-width: 100%; display: block; }
+ul   { list-style: none; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+/* ──────────────────────────────────────────────
+   3. SCROLLBAR
+   ────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 6px; }
+::-webkit-scrollbar-track { background: var(--dark-2); }
+::-webkit-scrollbar-thumb { background: var(--purple-1); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--purple-2); }
+
+/* ──────────────────────────────────────────────
+   4. CUSTOM CURSOR — REMOVED (use default OS cursor)
+   ────────────────────────────────────────────── */
+.cursor-dot,
+.cursor-ring { display: none !important; }
+
+/* ──────────────────────────────────────────────
+   5. BACKGROUND CANVAS
+   ────────────────────────────────────────────── */
+.bg-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(109,40,217,0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(124,58,237,0.10) 0%, transparent 50%),
+    var(--dark-1);
+}
+
+#particleCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Blobs — static, no movement (professional, not distracting) */
+.bg-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+}
+
+.blob-1 {
+  width: 500px; height: 500px;
+  top: -80px; left: -150px;
+  background: radial-gradient(circle, rgba(109,40,217,0.08), transparent);
+}
+
+.blob-2 {
+  width: 350px; height: 350px;
+  top: 40%; right: -80px;
+  background: radial-gradient(circle, rgba(139,92,246,0.06), transparent);
+}
+
+.blob-3 {
+  width: 400px; height: 400px;
+  bottom: -80px; left: 30%;
+  background: radial-gradient(circle, rgba(124,58,237,0.05), transparent);
+}
+
+.bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(124,58,237,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124,58,237,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ──────────────────────────────────────────────
+   6. LAYOUT UTILITIES
+   ────────────────────────────────────────────── */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Section base */
+.section { padding: 7rem 0; }
+
+/* Section header */
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.section-tag {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--neon);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--purple-2), var(--neon-2), var(--purple-4));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.section-line {
+  width: 60px;
+  height: 2px;
+  margin: 0 auto;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--purple-1), var(--purple-3));
+  opacity: 0.8;
+}
+
+/* ──────────────────────────────────────────────
+   7. BUTTONS
+   ────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+/* Primary — clean purple gradient, no excessive glow */
+.btn-primary {
+  background: linear-gradient(135deg, var(--purple-1), var(--purple-2));
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(124,58,237,0.25);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(124,58,237,0.40);
+  background: linear-gradient(135deg, var(--purple-2), var(--neon));
+}
+
+/* Secondary (glass) */
+.btn-secondary {
+  background: var(--glass-bg);
+  color: var(--purple-3);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+}
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  border-color: var(--purple-2);
+  box-shadow: 0 6px 20px rgba(124,58,237,0.20);
+  background: var(--glass-hover);
+}
+
+/* Outline */
+.btn-outline {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid rgba(124,58,237,0.35);
+}
+.btn-outline:hover {
+  transform: translateY(-2px);
+  border-color: var(--purple-2);
+  color: var(--purple-3);
+  box-shadow: 0 4px 16px rgba(124,58,237,0.15);
+}
+
+/* Glow overlay — kept, but very subtle */
+.btn-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at center, rgba(255,255,255,0.06), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.btn:hover .btn-glow { opacity: 1; }
+
+/* ──────────────────────────────────────────────
+   8. SCROLL REVEAL ANIMATIONS
+   ────────────────────────────────────────────── */
+.reveal-up,
+.reveal-left,
+.reveal-right {
+  opacity: 0;
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  transition-delay: var(--delay, 0s);
+}
+
+.reveal-up    { transform: translateY(40px); }
+.reveal-left  { transform: translateX(-40px); }
+.reveal-right { transform: translateX(40px); }
+
+.reveal-up.visible,
+.reveal-left.visible,
+.reveal-right.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ──────────────────────────────────────────────
+   9. TOAST NOTIFICATION
+   ────────────────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 9999;
+  background: linear-gradient(135deg, var(--purple-1), var(--neon));
+  color: #fff;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transform: translateY(100px);
+  opacity: 0;
+  transition: all 0.4s ease;
+  box-shadow: 0 8px 30px rgba(124,58,237,0.5);
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* ──────────────────────────────────────────────
+   10. FOOTER
+   ────────────────────────────────────────────── */
+.footer {
+  padding: 3rem 2rem;
+  text-align: center;
+  border-top: 1px solid var(--glass-border);
+  background: rgba(6,6,15,0.5);
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.footer-logo {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, var(--purple-3), var(--neon));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.footer-text  { font-size: 0.85rem; color: var(--text-muted); }
+
+.footer-links {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.footer-links a {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  transition: color 0.3s;
+}
+.footer-links a:hover { color: var(--neon); }
+
+.footer-copy { font-size: 0.78rem; color: var(--text-muted); opacity: 0.7; }

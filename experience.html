@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============================================================
+       experience.html — Standalone Experience Page
+       ============================================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Experience – Ashwath Shetty K</title>
+  <meta name="description"
+        content="Work experience of Ashwath Shetty K — Machine Learning Intern at
+                 Prodigy Infotech, 2024." />
+  <meta name="author" content="Ashwath Shetty K" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/loader.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/experience.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+
+<body>
+
+  <!-- ── Loader ── -->
+  <div id="loader" class="loader" role="status" aria-label="Loading">
+    <div class="loader-scene">
+      <div class="loader-particles" id="loaderParticles" aria-hidden="true"></div>
+      <div class="loader-sphere-wrapper" aria-hidden="true">
+        <div class="loader-sphere">
+          <div class="sphere-ring ring-1"></div>
+          <div class="sphere-ring ring-2"></div>
+          <div class="sphere-ring ring-3"></div>
+          <div class="sphere-core"></div>
+          <div class="sphere-glow"></div>
+        </div>
+      </div>
+      <div class="loader-text-wrapper">
+        <div class="loader-text">Loading Experience...</div>
+        <div class="loader-bar" aria-hidden="true">
+          <div class="loader-bar-fill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Background ── -->
+  <div class="bg-canvas" aria-hidden="true">
+    <canvas id="particleCanvas"></canvas>
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <!-- ── Navbar ── -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo" aria-label="Home">
+        <span class="logo-bracket">&lt;</span>
+        <span class="logo-name">ASK</span>
+        <span class="logo-bracket">/&gt;</span>
+      </a>
+      <ul class="nav-links" id="navLinks" role="list">
+        <li><a href="index.html"      class="nav-link">Home</a></li>
+        <li><a href="about.html"      class="nav-link">About</a></li>
+        <li><a href="skills.html"     class="nav-link">Skills</a></li>
+        <li><a href="projects.html"   class="nav-link">Projects</a></li>
+        <li><a href="education.html"  class="nav-link">Education</a></li>
+        <li><a href="experience.html" class="nav-link active">Experience</a></li>
+        <li><a href="contact.html"    class="nav-link">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger"
+              aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       EXPERIENCE SECTION — Main Content
+       ============================================================ -->
+
+  <!-- Experience Section Start -->
+  <main>
+    <section class="section experience-section" id="experience" aria-labelledby="expHeading"
+             style="padding-top: 9rem;">
+      <div class="container">
+
+        <!-- Section Header -->
+        <div class="section-header reveal-up">
+          <span class="section-tag">My work history</span>
+          <h1 class="section-title" id="expHeading">
+            My <span class="gradient-text">Experience</span>
+          </h1>
+          <div class="section-line" aria-hidden="true"></div>
+        </div>
+
+        <!-- Experience Card -->
+        <div class="exp-card-wrapper reveal-up">
+          <article class="exp-card" aria-label="Prodigy Infotech Internship">
+
+            <!-- Left: Logo + timeline line -->
+            <div class="exp-left" aria-hidden="true">
+              <div class="exp-logo">PI</div>
+              <div class="exp-period-line"></div>
+            </div>
+
+            <!-- Right: Details -->
+            <div class="exp-right">
+              <div class="exp-header">
+                <div>
+                  <h2 class="exp-title">Machine Learning Intern</h2>
+                  <p class="exp-company">Prodigy Infotech</p>
+                </div>
+                <span class="exp-badge">Internship</span>
+              </div>
+
+              <p class="exp-period">📅 2024</p>
+              <p class="exp-desc">
+                Worked on practical machine learning and data analysis projects, gaining
+                hands-on experience with industry-standard ML workflows, from data collection
+                to model evaluation and visualization.
+              </p>
+
+              <!-- Key Achievements -->
+              <h3 style="font-size:0.95rem; color:var(--purple-3); font-family:var(--font-mono);
+                         letter-spacing:0.1em; margin-bottom:1rem;">
+                KEY ACHIEVEMENTS
+              </h3>
+              <div class="exp-achievements">
+                <div class="exp-ach">
+                  <div class="ach-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                </div>
+                  <div>
+                    <strong>Linear Regression Model</strong>
+                    <p>
+                      Built predictive models for house price estimation with feature
+                      engineering, data preprocessing, and visualization using Matplotlib.
+                    </p>
+                  </div>
+                </div>
+                <div class="exp-ach">
+                  <div class="ach-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </div>
+                  <div>
+                    <strong>K-Means Clustering</strong>
+                    <p>
+                      Performed customer segmentation analysis on retail data using
+                      unsupervised learning, identifying 5 distinct customer groups.
+                    </p>
+                  </div>
+                </div>
+                <div class="exp-ach">
+                  <div class="ach-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                </div>
+                  <div>
+                    <strong>Data Visualization Dashboard</strong>
+                    <p>
+                      Created insightful charts, heatmaps, and visual reports using
+                      Matplotlib and Seaborn for stakeholder presentation.
+                    </p>
+                  </div>
+                </div>
+                <div class="exp-ach">
+                  <div class="ach-icon" aria-hidden="true">🧹</div>
+                  <div>
+                    <strong>Data Preprocessing Pipeline</strong>
+                    <p>
+                      Implemented end-to-end data cleaning, normalization, and feature
+                      selection pipelines using Pandas and NumPy.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tech stack -->
+              <div class="exp-tech-tags" aria-label="Technologies used">
+                <span class="exp-tech">Python</span>
+                <span class="exp-tech">Scikit-learn</span>
+                <span class="exp-tech">Pandas</span>
+                <span class="exp-tech">NumPy</span>
+                <span class="exp-tech">Matplotlib</span>
+                <span class="exp-tech">Seaborn</span>
+                <span class="exp-tech">Jupyter Notebook</span>
+              </div>
+            </div><!-- .exp-right -->
+
+          </article><!-- .exp-card -->
+        </div><!-- .exp-card-wrapper -->
+
+      </div><!-- .container -->
+    </section>
+  </main>
+  <!-- Experience Section End -->
+
+  <!-- ── Footer ── -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <span class="logo-bracket">&lt;</span>
+        <span class="logo-name">Ashwath Shetty K</span>
+        <span class="logo-bracket">/&gt;</span>
+      </div>
+      <p class="footer-text">Python Backend Developer &amp; Software Engineer</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <p class="footer-copy">© 2024 Ashwath Shetty K. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

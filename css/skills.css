@@ -1,0 +1,104 @@
+/* ============================================================
+   skills.css — Skills Section Styles (Categorized Layout)
+   ============================================================ */
+
+/* ── Container ── */
+.skills-section {
+  position: relative;
+  z-index: 2;
+}
+
+/* ── Category Header ── */
+.skills-category {
+  margin-bottom: 4rem;
+}
+
+.category-heading {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.5rem;
+  text-align: left;
+}
+
+.category-desc {
+  font-size: 0.9rem;
+  color: var(--gray-light);
+  margin-bottom: 2rem;
+  text-align: left;
+}
+
+/* ── Skills Grid ── */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+/* ── Individual Skill Card ── */
+.skill-card {
+  background: var(--dark-2);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: all 0.3s ease;
+  min-height: 180px;
+}
+
+/* Hover — subtle lift */
+.skill-card:hover {
+  background: rgba(124, 58, 237, 0.05);
+  border-color: rgba(124, 58, 237, 0.3);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* ── SVG Icon Container ── */
+.skill-icon {
+  color: var(--purple-2); /* Matches the purple icon color in screenshots */
+  margin-bottom: 1rem;
+  transition: transform 0.3s ease;
+}
+
+.skill-card:hover .skill-icon {
+  transform: scale(1.1);
+  color: var(--purple-3);
+}
+
+/* ── Skill Name ── */
+.skill-name {
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  font-family: var(--font-main);
+}
+
+/* ── Skill Tag (e.g. LANGUAGES & SYSTEMS) ── */
+.skill-tag {
+  color: var(--purple-2);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+/* ────────── RESPONSIVE ────────── */
+@media (max-width: 768px) {
+  .skills-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+}

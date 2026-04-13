@@ -1,0 +1,138 @@
+/* ============================================================
+   education.css — Glowing Vertical Timeline
+   ============================================================ */
+
+/* ── Timeline Container ── */
+.timeline {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Glowing vertical line */
+.timeline-line {
+  position: absolute;
+  left: 50%;
+  top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg,
+    transparent,
+    var(--purple-1),
+    var(--neon),
+    var(--purple-3),
+    transparent
+  );
+  transform: translateX(-50%);
+}
+
+/* ── Each Timeline Row ── */
+.timeline-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 4rem;
+  position: relative;
+  width: 100%;
+}
+
+/* Explicit alignment classes for HTML */
+.timeline-item.right-card {
+  justify-content: flex-end;
+}
+.timeline-item.left-card {
+  justify-content: flex-start;
+}
+
+/* ── Glowing Dot ── */
+.timeline-dot {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px; height: 16px;
+  margin-top: 1.5rem;
+}
+
+.dot-inner {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--neon);
+  box-shadow: 0 0 15px var(--neon), 0 0 30px rgba(168,85,247,0.5);
+}
+
+.dot-pulse {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid rgba(168,85,247,0.3);
+  animation: pulseDot 2s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1);   opacity: 0.5; }
+  50%       { transform: scale(1.3); opacity: 1; }
+}
+
+/* ── Card ── */
+.timeline-card {
+  width: calc(50% - 3rem);
+  flex: none;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 2rem;
+  transition: var(--transition);
+}
+
+.timeline-card:hover {
+  border-color: var(--purple-2);
+  transform: scale(1.02);
+  box-shadow: 0 15px 40px rgba(124,58,237,0.2);
+}
+
+/* ── Card Content ── */
+.tl-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+
+.tl-period {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--neon);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+}
+
+.tl-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  color: var(--text-primary);
+}
+
+.tl-institution {
+  color: var(--purple-3);
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+}
+
+.tl-desc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+/* Subject tags */
+.tl-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.tl-tag {
+  font-size: 0.7rem;
+  font-family: var(--font-mono);
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  background: rgba(124,58,237,0.15);
+  border: 1px solid rgba(124,58,237,0.25);
+  color: var(--purple-3);
+}

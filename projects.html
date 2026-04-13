@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============================================================
+       projects.html — Standalone Projects Page
+       ============================================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Projects – Ashwath Shetty K</title>
+  <meta name="description"
+        content="Portfolio projects by Ashwath Shetty K — WebAuthAI, File Converter, Color Code Generator, ML-based analytics, and AI tools." />
+  <meta name="author" content="Ashwath Shetty K" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/loader.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/projects.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+
+<body>
+
+  <!-- ── Loader ── -->
+  <div id="loader" class="loader" role="status" aria-label="Loading">
+    <div class="loader-scene">
+      <div class="loader-particles" id="loaderParticles" aria-hidden="true"></div>
+      <div class="loader-sphere-wrapper" aria-hidden="true">
+        <div class="loader-sphere">
+          <div class="sphere-ring ring-1"></div>
+          <div class="sphere-ring ring-2"></div>
+          <div class="sphere-ring ring-3"></div>
+          <div class="sphere-core"></div>
+          <div class="sphere-glow"></div>
+        </div>
+      </div>
+      <div class="loader-text-wrapper">
+        <div class="loader-text">Loading Projects...</div>
+        <div class="loader-bar" aria-hidden="true">
+          <div class="loader-bar-fill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Background ── -->
+  <div class="bg-canvas" aria-hidden="true">
+    <canvas id="particleCanvas"></canvas>
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <!-- ── Navbar ── -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo" aria-label="Home">
+        <span class="logo-bracket">&lt;</span>
+        <span class="logo-name">ASK</span>
+        <span class="logo-bracket">/&gt;</span>
+      </a>
+      <ul class="nav-links" id="navLinks" role="list">
+        <li><a href="index.html"      class="nav-link">Home</a></li>
+        <li><a href="about.html"      class="nav-link">About</a></li>
+        <li><a href="skills.html"     class="nav-link">Skills</a></li>
+        <li><a href="projects.html"   class="nav-link active">Projects</a></li>
+        <li><a href="education.html"  class="nav-link">Education</a></li>
+        <li><a href="experience.html" class="nav-link">Experience</a></li>
+        <li><a href="contact.html"    class="nav-link">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger"
+              aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       PROJECTS SECTION — Main Content
+       ============================================================ -->
+
+  <!-- Projects Section Start -->
+  <main>
+    <section class="section projects-section" id="projects" aria-labelledby="projectsHeading"
+             style="padding-top: 9rem;">
+      <div class="container">
+
+        <!-- Section Header -->
+        <div class="section-header reveal-up">
+          <span class="section-tag">What I've built</span>
+          <h1 class="section-title" id="projectsHeading">
+            My <span class="gradient-text">Projects</span>
+          </h1>
+          <div class="section-line" aria-hidden="true"></div>
+        </div>
+
+        <!-- Project cards — injected by projects.js -->
+        <div class="projects-grid" id="projectsGrid"
+             role="list" aria-label="Portfolio projects"></div>
+
+      </div><!-- .container -->
+    </section>
+  </main>
+  <!-- Projects Section End -->
+
+  <!-- ── Footer ── -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <span class="logo-bracket">&lt;</span>
+        <span class="logo-name">Ashwath Shetty K</span>
+        <span class="logo-bracket">/&gt;</span>
+      </div>
+      <p class="footer-text">Python Backend Developer &amp; Software Engineer</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <p class="footer-copy">© 2024 Ashwath Shetty K. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

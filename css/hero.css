@@ -1,0 +1,208 @@
+/* ============================================================
+   hero.css — Redesigned Professional Hero Section
+   ============================================================ */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: transparent; /* inherited from global */
+}
+
+/* Ensure the hero section doesn't have the grid */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--dark-1); /* overrides the grid for home section */
+  z-index: -2;
+}
+
+.hero-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ────────── CENTER PROFILE ────────── */
+.hero-center {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 500px;
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  z-index: 1;
+}
+
+.profile-glow {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(124,58,237,0.7) 0%, rgba(109,40,217,0.3) 40%, transparent 70%);
+  filter: blur(50px);
+  z-index: -1;
+  border-radius: 50%;
+}
+
+.hero-profile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  position: relative;
+  z-index: 2;
+  mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 70%), linear-gradient(to top, transparent 0%, black 20%);
+  mask-image: radial-gradient(ellipse at center, black 50%, transparent 80%), linear-gradient(to top, transparent 0%, black 20%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+/* ────────── LEFT & RIGHT TEXT ────────── */
+.hero-left-text {
+  position: relative;
+  z-index: 4;
+  margin-top: -5rem;
+}
+
+.hero-right-text {
+  position: relative;
+  z-index: 4;
+  text-align: left;
+  margin-top: -5rem;
+}
+
+.hero-hello, .hero-role-label {
+  font-family: var(--font-main);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--purple-3);
+  margin-bottom: 0.2rem;
+  display: block;
+}
+
+.hero-name, .hero-role {
+  font-size: clamp(2.5rem, 4vw, 4.2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+.hero-role-purple {
+  color: var(--purple-3);
+}
+
+/* ────────── SOCIAL ICONS (Left bottom) ────────── */
+.hero-social {
+  position: absolute;
+  left: 2rem;
+  bottom: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  z-index: 4;
+}
+
+.hero-social a {
+  color: #fff;
+  opacity: 0.5;
+  transition: opacity 0.3s, transform 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-social a:hover {
+  opacity: 1;
+  color: var(--purple-3);
+  transform: translateX(3px);
+}
+
+.hero-social svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* ────────── RESUME LINK / ACTION STACK (Right bottom) ────────── */
+.hero-action-stack {
+  position: absolute;
+  right: 2rem;
+  bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  z-index: 4;
+}
+
+.hero-action-stack .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-main);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.85rem;
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.hero-action-stack .btn:hover {
+  transform: translateX(-3px);
+}
+
+/* ────────── RESPONSIVE ────────── */
+@media (max-width: 1024px) {
+  .hero-container {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2rem;
+  }
+  .hero-left-text, .hero-right-text {
+    width: 100%;
+    text-align: center;
+    margin-top: 0;
+  }
+  .hero-center {
+    position: relative;
+    height: 50vh;
+    order: -1;
+    bottom: auto;
+  }
+  .hero-social {
+    flex-direction: row;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 5rem;
+  }
+  .hero-social a:hover {
+    transform: translateY(-3px);
+  }
+  .hero-action-stack {
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    right: auto;
+    width: max-content;
+    flex-direction: row; /* display horizontal on mobile */
+  }
+  .hero-action-stack .btn:hover {
+    transform: translateX(0) translateY(-2px);
+  }
+}

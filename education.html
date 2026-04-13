@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============================================================
+       education.html — Standalone Education Page
+       ============================================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Education – Ashwath Shetty K</title>
+  <meta name="description"
+        content="Academic journey of Ashwath Shetty K — MCA at St. Agnes College Mangalore
+                 and BCA from Mangalore University." />
+  <meta name="author" content="Ashwath Shetty K" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/loader.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/education.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+
+<body>
+
+  <!-- ── Loader ── -->
+  <div id="loader" class="loader" role="status" aria-label="Loading">
+    <div class="loader-scene">
+      <div class="loader-particles" id="loaderParticles" aria-hidden="true"></div>
+      <div class="loader-sphere-wrapper" aria-hidden="true">
+        <div class="loader-sphere">
+          <div class="sphere-ring ring-1"></div>
+          <div class="sphere-ring ring-2"></div>
+          <div class="sphere-ring ring-3"></div>
+          <div class="sphere-core"></div>
+          <div class="sphere-glow"></div>
+        </div>
+      </div>
+      <div class="loader-text-wrapper">
+        <div class="loader-text">Loading Education...</div>
+        <div class="loader-bar" aria-hidden="true">
+          <div class="loader-bar-fill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Background ── -->
+  <div class="bg-canvas" aria-hidden="true">
+    <canvas id="particleCanvas"></canvas>
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <!-- ── Navbar ── -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo" aria-label="Home">
+        <span class="logo-bracket">&lt;</span>
+        <span class="logo-name">ASK</span>
+        <span class="logo-bracket">/&gt;</span>
+      </a>
+      <ul class="nav-links" id="navLinks" role="list">
+        <li><a href="index.html"      class="nav-link">Home</a></li>
+        <li><a href="about.html"      class="nav-link">About</a></li>
+        <li><a href="skills.html"     class="nav-link">Skills</a></li>
+        <li><a href="projects.html"   class="nav-link">Projects</a></li>
+        <li><a href="education.html"  class="nav-link active">Education</a></li>
+        <li><a href="experience.html" class="nav-link">Experience</a></li>
+        <li><a href="contact.html"    class="nav-link">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger"
+              aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       EDUCATION SECTION — Main Content
+       ============================================================ -->
+
+  <!-- Education Section Start -->
+  <main>
+    <section class="section education-section" id="education" aria-labelledby="educationHeading"
+             style="padding-top: 9rem;">
+      <div class="container">
+
+        <!-- Section Header -->
+        <div class="section-header reveal-up">
+          <span class="section-tag">My academic journey</span>
+          <h1 class="section-title" id="educationHeading">
+            My <span class="gradient-text">Education</span>
+          </h1>
+          <div class="section-line" aria-hidden="true"></div>
+        </div>
+
+        <!-- Timeline -->
+        <div class="timeline" role="list">
+          <div class="timeline-line" aria-hidden="true"></div>
+
+          <!-- MCA -->
+          <div class="timeline-item reveal-left right-card" role="listitem">
+            <div class="timeline-dot" aria-hidden="true">
+              <div class="dot-inner"></div>
+              <div class="dot-pulse"></div>
+            </div>
+            <div class="timeline-card">
+              <div class="tl-icon" aria-hidden="true">🎓</div>
+              <div class="tl-content">
+                <div class="tl-period">2023 – Present</div>
+                <h2 class="tl-title">Master of Computer Applications (MCA)</h2>
+                <p class="tl-institution">St. Agnes College, Mangalore</p>
+                <p class="tl-desc">
+                  Specializing in software engineering, backend development,
+                  machine learning, and advanced programming concepts. Gaining
+                  practical knowledge through real-world projects and internships.
+                </p>
+                <div class="tl-tags">
+                  <span class="tl-tag">Python</span>
+                  <span class="tl-tag">Java</span>
+                  <span class="tl-tag">ML</span>
+                  <span class="tl-tag">DBMS</span>
+                  <span class="tl-tag">Software Engineering</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BCA -->
+          <div class="timeline-item reveal-right left-card" style="margin-top: 6rem;" role="listitem">
+            <div class="timeline-dot" aria-hidden="true">
+              <div class="dot-inner"></div>
+              <div class="dot-pulse"></div>
+            </div>
+            <div class="timeline-card">
+              <div class="tl-icon" aria-hidden="true">🏫</div>
+              <div class="tl-content">
+                <div class="tl-period">2020 – 2023</div>
+                <h2 class="tl-title">Bachelor of Computer Applications (BCA)</h2>
+                <p class="tl-institution">Mangalore University</p>
+                <p class="tl-desc">
+                  Built a solid foundation in programming, data structures, algorithms,
+                  web technologies, and software development principles.
+                </p>
+                <div class="tl-tags">
+                  <span class="tl-tag">C/C++</span>
+                  <span class="tl-tag">Java</span>
+                  <span class="tl-tag">Web Dev</span>
+                  <span class="tl-tag">Data Structures</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- .timeline -->
+      </div><!-- .container -->
+    </section>
+  </main>
+  <!-- Education Section End -->
+
+  <!-- ── Footer ── -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <span class="logo-bracket">&lt;</span>
+        <span class="logo-name">Ashwath Shetty K</span>
+        <span class="logo-bracket">/&gt;</span>
+      </div>
+      <p class="footer-text">Python Backend Developer &amp; Software Engineer</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <p class="footer-copy">© 2024 Ashwath Shetty K. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

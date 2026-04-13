@@ -1,0 +1,194 @@
+/* ============================================================
+   projects.css — 3D Project Cards with Tilt & Hover Effects
+   ============================================================ */
+
+.projects-section {
+  background: linear-gradient(180deg, transparent, rgba(124, 58, 237, 0.03), transparent);
+}
+
+/* ── Card Grid ── */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 2rem;
+}
+
+.project-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: var(--transition);
+  position: relative;
+  transform-style: preserve-3d;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  /* Entry animation */
+  opacity: 0;
+  animation: cardReveal 0.6s ease forwards;
+  animation-delay: var(--pd, 0s);
+}
+
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Hover — professional flat lift + border highlight */
+.project-card:hover {
+  border-color: var(--purple-2);
+  transform: translateY(-6px) scale(1.03);
+  box-shadow:
+    0 0 25px rgba(124, 58, 237, 0.4),
+    0 16px 40px rgba(124, 58, 237, 0.18);
+}
+
+.project-img-wrap {
+  height: 180px;
+  overflow: hidden;
+  position: relative;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.project-img {
+  width: 100%;
+  height: 100%;
+  background-size: contain;
+  /* fully visible */
+  background-position: center center;
+  background-repeat: no-repeat;
+  transition: transform 0.3s ease;
+}
+
+.project-card:hover .project-img {
+  transform: scale(1.05);
+}
+
+.project-img--webauthai {
+  background-image: url("../assets/images/projects/WebAuthAI.jpg");
+}
+
+.project-img--diabetes {
+  background-image: url("../assets/images/projects/DiabetesPrediction.png");
+}
+
+.project-img--medicine-preference {
+  background-image: url("../assets/images/projects/MedicineTypes.jpg");
+}
+
+.project-img--career-recommendation {
+  background-image: url("../assets/images/projects/Career-Recommendation-System.jpg");
+}
+
+.project-img--faceswapper {
+  background-image: url("../assets/images/projects/FaceSwap.jpg");
+}
+
+.project-img--file-converter {
+  background-image: url("../assets/images/projects/FileConverter.png");
+}
+
+.project-img--color-code-generator {
+  background-image: url("../assets/images/projects/ColorCodeGenerator.png");
+}
+
+/* ── Card Body ── */
+.project-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.project-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: var(--text-primary);
+}
+
+.project-desc {
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+/* ── Tech Stack Tags ── */
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.project-tag {
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  background: rgba(124, 58, 237, 0.15);
+  border: 1px solid rgba(124, 58, 237, 0.3);
+  color: var(--purple-3);
+}
+
+/* ── Action Buttons ── */
+.project-links {
+  display: flex;
+  justify-content: center;
+  margin-top: auto;
+}
+
+.proj-btn {
+  flex: none;
+  width: min(240px, 100%);
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+  border: 1px solid;
+  transition: var(--transition), transform 0.2s ease;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.proj-btn:hover:not(.proj-btn-disabled) {
+  transform: scale(1.02);
+}
+
+.github-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.1rem;
+}
+
+.proj-btn-disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* GitHub button */
+.proj-btn-github {
+  background: rgba(124, 58, 237, 0.10);
+  border-color: rgba(124, 58, 237, 0.3);
+  color: var(--purple-3);
+}
+
+.proj-btn-github:hover {
+  background: rgba(124, 58, 237, 0.25);
+  box-shadow: 0 4px 15px rgba(124, 58, 237, 0.2);
+}

@@ -1,0 +1,44 @@
+<!-- ============================================================
+     components/navbar.html
+     Reusable navigation bar component.
+     Include this snippet at the top of every page's <body>.
+     ============================================================ -->
+
+<!-- Navbar Start -->
+<nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-container">
+
+    <!-- Logo -->
+    <a href="index.html" class="nav-logo" aria-label="Ashwath Shetty K – Home">
+      <span class="logo-bracket">&lt;</span>
+      <span class="logo-name">ASK</span>
+      <span class="logo-bracket">/&gt;</span>
+    </a>
+
+    <!-- Desktop Links -->
+    <ul class="nav-links" id="navLinks" role="list">
+      <li><a href="index.html#home"       class="nav-link" id="nav-home">Home</a></li>
+      <li><a href="index.html#about"      class="nav-link" id="nav-about">About</a></li>
+      <li><a href="index.html#skills"     class="nav-link" id="nav-skills">Skills</a></li>
+      <li><a href="index.html#projects"   class="nav-link" id="nav-projects">Projects</a></li>
+      <li><a href="index.html#education"  class="nav-link" id="nav-education">Education</a></li>
+      <li><a href="index.html#experience" class="nav-link" id="nav-experience">Experience</a></li>
+      <li><a href="index.html#contact"    class="nav-link" id="nav-contact">Contact</a></li>
+    </ul>
+
+    <!-- Mobile Hamburger -->
+    <button
+      class="hamburger"
+      id="hamburger"
+      aria-label="Toggle navigation menu"
+      aria-expanded="false"
+      aria-controls="navLinks"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+  </div>
+</nav>
+<!-- Navbar End -->

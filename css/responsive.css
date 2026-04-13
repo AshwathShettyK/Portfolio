@@ -1,0 +1,121 @@
+/* ============================================================
+   responsive.css — Mobile-First Breakpoint Overrides
+   Uses a mobile-first approach (base styles are small screens,
+   then progressively enhanced for larger viewports).
+   ============================================================ */
+
+/* ──────────────────────────────────────────────
+   TABLET — max 1024px
+   ────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+
+  /* Hero — stack vertically */
+  .hero-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 2rem;
+  }
+  .hero-left  { order: 2; }
+  .hero-right { order: 3; }
+  .hero-center { order: 1; }
+
+  .hero-btns,
+  .social-links  { justify-content: center; }
+
+  .hero-right .role-cards { align-items: center; }
+  .role-label              { text-align: center; }
+  .hero-stats              { justify-content: center; }
+
+  /* About — stack vertically */
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    text-align: center;
+  }
+  .about-info-cards {
+    max-width: 400px;
+    margin: 1.5rem auto 0;
+  }
+  .about-img-frame {
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
+  /* Contact — stack vertically */
+  .contact-grid { grid-template-columns: 1fr; }
+
+  /* Education timeline — simplified */
+  .timeline-line { left: 24px; }
+
+  .timeline-item {
+    padding-left: 56px;
+    justify-content: flex-start !important;
+  }
+
+  .timeline-dot { left: 16px; top: 0; }
+  .timeline-card { width: 100%; max-width: 100%; }
+
+  /* Profile badges — hidden at tablet */
+  .profile-badge { display: none; }
+}
+
+/* ──────────────────────────────────────────────
+   MOBILE — max 768px
+   ────────────────────────────────────────────── */
+@media (max-width: 768px) {
+
+  /* Section spacing */
+  .section { padding: 5rem 0; }
+
+  /* Skills grid — compact */
+  .skills-grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  }
+
+  /* Projects — single column */
+  .projects-grid { grid-template-columns: 1fr; }
+
+  /* Experience card — stack layout */
+  .exp-card    { flex-direction: column; gap: 1.5rem; }
+  .exp-left    { flex-direction: row; }
+  .exp-period-line { flex: none; height: 2px; flex: 1; }
+
+  /* Stats — row on small screens */
+  .hero-stats { flex-direction: row; gap: 0.75rem; }
+
+  /* Hero image — slightly smaller */
+  .profile-3d-wrapper   { width: 240px; height: 310px; }
+  .profile-img-container { width: 200px; height: 260px; }
+
+  /* Timeline — full-width, remove split line */
+  .timeline-line { display: none; }
+  .timeline-item,
+  .timeline-item:nth-child(even) { padding-left: 0; }
+  .timeline-dot { display: none; }
+}
+
+/* ──────────────────────────────────────────────
+   SMALL MOBILE — max 480px
+   ────────────────────────────────────────────── */
+@media (max-width: 480px) {
+
+  /* Reduce horizontal padding */
+  .container { padding: 0 1rem; }
+
+  .hero { padding: 5rem 1rem 3rem; }
+
+  /* Stack hero buttons vertically */
+  .hero-btns {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* About cards — 1 column */
+  .about-info-cards { grid-template-columns: 1fr; }
+
+  /* Contact form — less padding */
+  .contact-form-wrapper { padding: 1.5rem; }
+
+  /* Section font size */
+  .section-title { font-size: 1.75rem; }
+}
